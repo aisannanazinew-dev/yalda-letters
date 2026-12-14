@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نامه‌های یلدایی من</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;padding:20px;
+font-family:Tahoma,sans-serif;
+text-align:center;color:white;
+background:linear-gradient(160deg,#180e32,#45152f,#8d2435);
+min-height:100vh
+}
+h1{color:#ffd58b}
+.card{
+max-width:480px;margin:18px auto;padding:20px;
+background:#ffffff18;border:1px solid #ffffff35;
+border-radius:22px
+}
+.tree{font-size:75px}
+input,textarea{
+width:100%;padding:13px;margin:8px 0;
+border:0;border-radius:12px;font:inherit
+}
+textarea{height:110px}
+button{
+background:#e94b54;color:white;border:0;
+padding:13px 20px;border-radius:13px;
+font:inherit;margin:6px
+}
+.small{font-size:12px;color:#ffe1c1}
+</style>
+</head>
+<body>
+<h1>🍉 شب یلدای من 🍉</h1>
+<p>به دنیای نامه‌های یلدایی خوش اومدی!</p>
+
+<div class="card">
+<div class="tree">🎄</div>
+<h2>درخت آرزوها 💌</h2>
+<p>هر نامه، یک خاطره قشنگه!</p>
+<div id="countdown">در حال محاسبه...</div>
+</div>
+
+<div class="card">
+<h2>💌 نامه یلدایی بنویس</h2>
+<input id="sender" placeholder="اسم فرستنده (اختیاری)">
+<input id="receiver" placeholder="اسم گیرنده">
+<textarea id="message" placeholder="نامه قشنگت رو بنویس..."></textarea>
+<button onclick="saveLetter()">ثبت نامه 💗</button>
+<p class="small">نامه‌ها تا شب یلدا مخفی می‌مونن.</p>
+</div>
+
+<div class="card">
+<h2>🍎 انار نامه‌ها</h2>
+<div style="font-size:65px">🍎</div>
+<button onclick="openLetters()">باز کردن انار</button>
+<div id="letters"></div>
+</div>
+
+<script>
+const unlock=new Date("2026-12-21T20:00:00+03:30");
+
+function updateTime(){
+const diff=unlock-new Date();
+const el=document.getElementById("countdown");
+if(diff<=0){
+el.innerText="یلدا مبارک! نامه‌ها باز شدن 🎉";
+return;
+}
+const d=Math.floor(diff/86400000);
+const h=Math.floor(diff%86400000/3600000);
+const m=Math.floor(diff%3600000/60000);
+const s=Math.floor(diff%60000/1000);
+el.innerText=`تا باز شدن نامه‌ها: ${d} روز و ${h} ساعت و ${m} دقیقه و ${s} ثانیه`;
+}
+setInterval(updateTime,1000);
+updateTime();
+
+function saveLetter(){
+const sender=document.getElementById("sender").value.trim();
+const receiver=document.getElementById("receiver").value.trim();
+const message=document.getElementById("message").value.trim();
+if(!receiver||!message){
+alert("اسم گیرنده و متن نامه رو بنویس!");
+return;
+}
+const list=JSON.parse(localStorage.getItem("yaldaLetters")||"[]");
+list.push({sender,receiver,message});
+localStorage.setItem("yaldaLetters",JSON.stringify(list));
+document.getElementById("sender").value="";
+document.getElementById("receiver").value="";
+document.getElementById("message").value="";
+alert("نامه‌ات ثبت شد! 💌");
+}
+
+function openLetters(){
+if(new Date()<unlock){
+alert("هنوز وقت باز شدن نامه‌ها نرسیده! 🎄");
+return;
+}
+const list=JSON.parse(localStorage.getItem("yaldaLetters")||"[]");
+const area=document.getElementById("letters");
+area.innerHTML="";
+if(!list.length){
+area.innerText="هنوز نامه‌ای ثبت نشده!";
+return;
+}
+list.forEach(x=>{
+const box=document.createElement("div");
+box.style.cssText="background:#ffffff20;padding:12px;margin:10px;border-radius:12px";
+const title=document.createElement("b");
+title.textContent="برای: "+x.receiver;
+const from=document.createElement("p");
+from.textContent="از طرف: "+(x.sender||"ناشناس");
+const msg=document.createElement("p");
+msg.textContent=x.message;
+box.append(title,from,msg);
+area.appendChild(box);
+});
+}
+</script>
+</body>
+</html>
