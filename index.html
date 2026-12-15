@@ -4,124 +4,394 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>نامه‌های یلدایی من</title>
+<title>نامه‌های یلدایی من 🍉</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;padding:20px;
-font-family:Tahoma,sans-serif;
-text-align:center;color:white;
-background:linear-gradient(160deg,#180e32,#45152f,#8d2435);
-min-height:100vh
+* {
+  box-sizing: border-box;
 }
-h1{color:#ffd58b}
-.card{
-max-width:480px;margin:18px auto;padding:20px;
-background:#ffffff18;border:1px solid #ffffff35;
-border-radius:22px
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Tahoma, sans-serif;
+  text-align: center;
+  color: white;
+  background: linear-gradient(160deg, #180e32, #45152f, #8d2435);
+  min-height: 100vh;
+  overflow-x: hidden;
 }
-.tree{font-size:75px}
-input,textarea{
-width:100%;padding:13px;margin:8px 0;
-border:0;border-radius:12px;font:inherit
+
+h1 {
+  color: #ffd58b;
+  margin-top: 25px;
 }
-textarea{height:110px}
-button{
-background:#e94b54;color:white;border:0;
-padding:13px 20px;border-radius:13px;
-font:inherit;margin:6px
+
+h2 {
+  color: #ffd58b;
 }
-.small{font-size:12px;color:#ffe1c1}
+
+.hero {
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  display: block;
+  margin: 15px auto;
+  border-radius: 22px;
+  box-shadow: 0 5px 25px #0005;
+}
+
+p {
+  line-height: 2;
+}
+
+.card {
+  max-width: 480px;
+  margin: 22px auto;
+  padding: 22px;
+  background: #ffffff18;
+  border: 1px solid #ffffff35;
+  border-radius: 22px;
+  box-shadow: 0 5px 20px #0002;
+}
+
+.tree {
+  font-size: 65px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+}
+
+textarea {
+  height: 110px;
+  resize: vertical;
+}
+
+button {
+  background: #e94b54;
+  color: white;
+  border: 0;
+  padding: 13px 20px;
+  border-radius: 13px;
+  font: inherit;
+  margin: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff6873;
+}
+
+.envelope {
+  display: inline-block;
+  font-size: 55px;
+  margin: 10px;
+  cursor: pointer;
+  transition: transform .3s;
+}
+
+.envelope:hover {
+  transform: translateY(-7px);
+}
+
+.small {
+  font-size: 12px;
+  color: #ffe1c1;
+}
+
+#letters {
+  text-align: right;
+}
+
+.letter {
+  background: #fff1dc;
+  color: #57233c;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 14px;
+  line-height: 2;
+}
+
+.snow {
+  position: fixed;
+  top: -15px;
+  color: white;
+  pointer-events: none;
+  z-index: 5;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+.star {
+  position: fixed;
+  color: #ffe5a0;
+  animation: twinkle 2s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; }
+  to { opacity: 1; }
+}
+
+footer {
+  padding: 25px;
+  color: #ffd9df;
+}
 </style>
 </head>
+
 <body>
+
+<img src="yalda.jpg..png"
+alt="شب یلدا مبارک"
+class="hero">
+
 <h1>🍉 شب یلدای من 🍉</h1>
 <p>به دنیای نامه‌های یلدایی خوش اومدی!</p>
 
 <div class="card">
-<div class="tree">🎄</div>
-<h2>درخت آرزوها 💌</h2>
-<p>هر نامه، یک خاطره قشنگه!</p>
-<div id="countdown">در حال محاسبه...</div>
+  <div class="tree">🎄</div>
+  <h2>شمارش معکوس یلدا</h2>
+  <p id="countdown">در حال محاسبه...</p>
 </div>
 
 <div class="card">
-<h2>💌 نامه یلدایی بنویس</h2>
-<input id="sender" placeholder="اسم فرستنده (اختیاری)">
-<input id="receiver" placeholder="اسم گیرنده">
-<textarea id="message" placeholder="نامه قشنگت رو بنویس..."></textarea>
-<button onclick="saveLetter()">ثبت نامه 💗</button>
-<p class="small">نامه‌ها تا شب یلدا مخفی می‌مونن.</p>
+  <h2>💌 پاکت‌های جادویی</h2>
+  <p>روی هر پاکت بزن تا پیامش رو بخونی!</p>
+
+  <div class="envelope" onclick="showMessage(0)">💌</div>
+  <div class="envelope" onclick="showMessage(1)">💌</div>
+  <div class="envelope" onclick="showMessage(2)">💌</div>
+
+  <p id="magicMessage">منتظر یک پیام قشنگ باش! ✨</p>
 </div>
 
 <div class="card">
-<h2>🍎 انار نامه‌ها</h2>
-<div style="font-size:65px">🍎</div>
-<button onclick="openLetters()">باز کردن انار</button>
-<div id="letters"></div>
+  <h2>✉️ نامه یلدایی بنویس</h2>
+
+  <input id="sender" placeholder="اسم فرستنده">
+  <input id="receiver" placeholder="اسم گیرنده">
+
+  <textarea id="message"
+  placeholder="نامه قشنگت رو اینجا بنویس..."></textarea>
+
+  <button onclick="saveLetter()">ثبت نامه 💗</button>
+
+  <p class="small">
+    نامه‌ها در همین مرورگر ذخیره می‌شن.
+  </p>
 </div>
+
+<div class="card">
+  <h2>🍎 نامه‌های من</h2>
+  <button onclick="openLetters()">نمایش نامه‌ها</button>
+  <div id="letters"></div>
+</div>
+
+<div class="card">
+  <h2>🎵 موسیقی یلدایی</h2>
+  <button onclick="toggleMusic()" id="musicButton">
+    پخش موسیقی ✨
+  </button>
+  <p class="small">برای پخش موسیقی روی دکمه بزن.</p>
+</div>
+
+<footer>
+  ساخته شده با عشق و حال خوب 💗🍉
+</footer>
 
 <script>
-const unlock=new Date("2026-12-21T20:00:00+03:30");
+const messages = [
+  "امیدوارم شب‌هات پر از ستاره و دلت پر از شادی باشه! ✨",
+  "تو لایق قشنگ‌ترین اتفاق‌های دنیایی! ❤️",
+  "یلدات پر از خنده، انار و خاطره‌های شیرین! 🍉"
+];
 
-function updateTime(){
-const diff=unlock-new Date();
-const el=document.getElementById("countdown");
-if(diff<=0){
-el.innerText="یلدا مبارک! نامه‌ها باز شدن 🎉";
-return;
-}
-const d=Math.floor(diff/86400000);
-const h=Math.floor(diff%86400000/3600000);
-const m=Math.floor(diff%3600000/60000);
-const s=Math.floor(diff%60000/1000);
-el.innerText=`تا باز شدن نامه‌ها: ${d} روز و ${h} ساعت و ${m} دقیقه و ${s} ثانیه`;
-}
-setInterval(updateTime,1000);
-updateTime();
-
-function saveLetter(){
-const sender=document.getElementById("sender").value.trim();
-const receiver=document.getElementById("receiver").value.trim();
-const message=document.getElementById("message").value.trim();
-if(!receiver||!message){
-alert("اسم گیرنده و متن نامه رو بنویس!");
-return;
-}
-const list=JSON.parse(localStorage.getItem("yaldaLetters")||"[]");
-list.push({sender,receiver,message});
-localStorage.setItem("yaldaLetters",JSON.stringify(list));
-document.getElementById("sender").value="";
-document.getElementById("receiver").value="";
-document.getElementById("message").value="";
-alert("نامه‌ات ثبت شد! 💌");
+function showMessage(index) {
+  document.getElementById("magicMessage").textContent =
+    messages[index];
 }
 
-function openLetters(){
-if(new Date()<unlock){
-alert("هنوز وقت باز شدن نامه‌ها نرسیده! 🎄");
-return;
+const targetDate = new Date("2026-12-21T20:00:00+03:30");
+
+function updateCountdown() {
+  const now = new Date();
+  const diff = targetDate - now;
+  const el = document.getElementById("countdown");
+
+  if (diff <= 0) {
+    el.textContent = "یلدا مبارک! 🎉❤️";
+    return;
+  }
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor(diff % 86400000 / 3600000);
+  const minutes = Math.floor(diff % 3600000 / 60000);
+  const seconds = Math.floor(diff % 60000 / 1000);
+
+  el.textContent =
+    days + " روز، " +
+    hours + " ساعت، " +
+    minutes + " دقیقه و " +
+    seconds + " ثانیه";
 }
-const list=JSON.parse(localStorage.getItem("yaldaLetters")||"[]");
-const area=document.getElementById("letters");
-area.innerHTML="";
-if(!list.length){
-area.innerText="هنوز نامه‌ای ثبت نشده!";
-return;
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+function saveLetter() {
+  const sender = document.getElementById("sender").value.trim();
+  const receiver = document.getElementById("receiver").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  if (!receiver || !message) {
+    alert("اسم گیرنده و متن نامه رو بنویس!");
+    return;
+  }
+
+  try {
+    const list = JSON.parse(
+      localStorage.getItem("yaldaLetters") || "[]"
+    );
+
+    list.push({sender, receiver, message});
+
+    localStorage.setItem(
+      "yaldaLetters",
+      JSON.stringify(list)
+    );
+
+    document.getElementById("sender").value = "";
+    document.getElementById("receiver").value = "";
+    document.getElementById("message").value = "";
+
+    alert("نامه‌ات ثبت شد! 💌");
+  } catch (error) {
+    alert("ذخیره نامه انجام نشد. دوباره امتحان کن.");
+  }
 }
-list.forEach(x=>{
-const box=document.createElement("div");
-box.style.cssText="background:#ffffff20;padding:12px;margin:10px;border-radius:12px";
-const title=document.createElement("b");
-title.textContent="برای: "+x.receiver;
-const from=document.createElement("p");
-from.textContent="از طرف: "+(x.sender||"ناشناس");
-const msg=document.createElement("p");
-msg.textContent=x.message;
-box.append(title,from,msg);
-area.appendChild(box);
-});
+
+function openLetters() {
+  const area = document.getElementById("letters");
+  area.replaceChildren();
+
+  const list = JSON.parse(
+    localStorage.getItem("yaldaLetters") || "[]"
+  );
+
+  if (!list.length) {
+    area.textContent = "هنوز نامه‌ای ثبت نشده!";
+    return;
+  }
+
+  list.forEach(item => {
+    const box = document.createElement("div");
+    box.className = "letter";
+
+    const title = document.createElement("b");
+    title.textContent = "برای: " + item.receiver;
+
+    const from = document.createElement("p");
+    from.textContent = "از طرف: " + (item.sender || "ناشناس");
+
+    const content = document.createElement("p");
+    content.textContent = item.message;
+
+    box.append(title, from, content);
+    area.appendChild(box);
+  });
+}
+
+/* برف متحرک */
+for (let i = 0; i < 25; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+  snow.style.animationDelay = Math.random() * 8 + "s";
+  snow.style.fontSize = (10 + Math.random() * 15) + "px";
+  document.body.appendChild(snow);
+}
+
+/* ستاره‌های چشمک‌زن */
+for (let i = 0; i < 15; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+  star.textContent = "✦";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.animationDelay = Math.random() * 2 + "s";
+  document.body.appendChild(star);
+}
+
+/* موسیقی ملایم ساخته‌شده با صداهای مرورگر */
+let audioContext = null;
+let musicTimer = null;
+let musicPlaying = false;
+let noteIndex = 0;
+
+const notes = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 392, 523.25];
+
+function playNote() {
+  if (!audioContext || !musicPlaying) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = notes[noteIndex % notes.length];
+
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.08, audioContext.currentTime + 0.05);
+  gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.65);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.7);
+
+  noteIndex++;
+}
+
+async function toggleMusic() {
+  const button = document.getElementById("musicButton");
+
+  if (musicPlaying) {
+    musicPlaying = false;
+    clearInterval(musicTimer);
+    button.textContent = "پخش موسیقی ✨";
+    return;
+  }
+
+  try {
+    if (!audioContext) {
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    await audioContext.resume();
+    musicPlaying = true;
+    playNote();
+    musicTimer = setInterval(playNote, 750);
+    button.textContent = "توقف موسیقی 🔇";
+  } catch (error) {
+    alert("پخش موسیقی در این مرورگر ممکن نشد.");
+  }
 }
 </script>
+
 </body>
 </html>
