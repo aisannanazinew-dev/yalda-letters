@@ -4,393 +4,326 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>نامه‌های یلدایی من 🍉</title>
-
+<title>دنیای رؤیایی یلدا 🍉</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 20px;
-  font-family: Tahoma, sans-serif;
-  text-align: center;
-  color: white;
-  background: linear-gradient(160deg, #180e32, #45152f, #8d2435);
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-h1 {
-  color: #ffd58b;
-  margin-top: 25px;
-}
-
-h2 {
-  color: #ffd58b;
-}
-
-.hero {
-  width: 100%;
-  max-width: 650px;
-  height: auto;
-  display: block;
-  margin: 15px auto;
-  border-radius: 22px;
-  box-shadow: 0 5px 25px #0005;
-}
-
-p {
-  line-height: 2;
-}
-
-.card {
-  max-width: 480px;
-  margin: 22px auto;
-  padding: 22px;
-  background: #ffffff18;
-  border: 1px solid #ffffff35;
-  border-radius: 22px;
-  box-shadow: 0 5px 20px #0002;
-}
-
-.tree {
-  font-size: 65px;
-}
-
-input, textarea {
-  width: 100%;
-  padding: 13px;
-  margin: 8px 0;
-  border: 0;
-  border-radius: 12px;
-  font: inherit;
-}
-
-textarea {
-  height: 110px;
-  resize: vertical;
-}
-
-button {
-  background: #e94b54;
-  color: white;
-  border: 0;
-  padding: 13px 20px;
-  border-radius: 13px;
-  font: inherit;
-  margin: 6px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #ff6873;
-}
-
-.envelope {
-  display: inline-block;
-  font-size: 55px;
-  margin: 10px;
-  cursor: pointer;
-  transition: transform .3s;
-}
-
-.envelope:hover {
-  transform: translateY(-7px);
-}
-
-.small {
-  font-size: 12px;
-  color: #ffe1c1;
-}
-
-#letters {
-  text-align: right;
-}
-
-.letter {
-  background: #fff1dc;
-  color: #57233c;
-  padding: 15px;
-  margin: 12px 0;
-  border-radius: 14px;
-  line-height: 2;
-}
-
-.snow {
-  position: fixed;
-  top: -15px;
-  color: white;
-  pointer-events: none;
-  z-index: 5;
-  animation: fall linear infinite;
-}
-
-@keyframes fall {
-  to {
-    transform: translateY(110vh);
-  }
-}
-
-.star {
-  position: fixed;
-  color: #ffe5a0;
-  animation: twinkle 2s infinite alternate;
-  pointer-events: none;
-}
-
-@keyframes twinkle {
-  from { opacity: .2; }
-  to { opacity: 1; }
-}
-
-footer {
-  padding: 25px;
-  color: #ffd9df;
-}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#64162f,#180b19 75%);color:#fff0d6;font-family:Vazirmatn,Tahoma,sans-serif;text-align:center;min-height:100vh}
+button{font:inherit;cursor:pointer;background:linear-gradient(135deg,#a52b49,#5d1029);color:white;border:1px solid #edc477;border-radius:13px;padding:11px 16px;margin:5px}
+button:hover{filter:brightness(1.2)}
+header{padding:25px 10px}
+h1,h2{color:#edc477}
+h1{font-size:clamp(28px,6vw,46px);text-shadow:0 0 20px #d58b39}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding:10px}
+nav button{font-size:13px}
+main{max-width:950px;margin:auto;padding:12px}
+.panel{display:none;background:#fff1df0d;border:1px solid #c99a5c66;border-radius:20px;padding:20px;margin:15px auto}
+.panel.active{display:block;animation:show .4s}
+@keyframes show{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.tile{background:linear-gradient(145deg,#751b38,#291020);border:1px solid #d5aa69;border-radius:17px;padding:18px 8px;cursor:pointer}
+.emoji{font-size:34px;display:block}
+input,textarea{width:100%;max-width:500px;background:#fff4e8;color:#32101d;border:1px solid #d6ad70;border-radius:10px;padding:12px;margin:8px;font:inherit}
+textarea{min-height:85px}
+.card{background:#300e20;border:1px solid #b9864d;border-radius:15px;padding:15px;margin:12px auto;max-width:600px;line-height:2}
+.gold{color:#edc477}
+#countdown{color:#edc477;font-size:19px;margin:15px}
+#intro{position:fixed;inset:0;background:radial-gradient(circle,#731b39,#180b19);z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}
+#intro>div{max-width:550px}
+#wheel{font-size:90px;display:block;transition:transform 2s}
+footer{padding:25px;color:#d9b98b}
 </style>
 </head>
-
 <body>
 
-<img src="yalda.jpg..png"
-alt="شب یلدا مبارک"
-class="hero">
-
-<h1>🍉 شب یلدای من 🍉</h1>
-<p>به دنیای نامه‌های یلدایی خوش اومدی!</p>
-
-<div class="card">
-  <div class="tree">🎄</div>
-  <h2>شمارش معکوس یلدا</h2>
-  <p id="countdown">در حال محاسبه...</p>
+<div id="intro">
+<div>
+<div style="font-size:65px">🌙🍉✨</div>
+<h1>به دنیای رؤیایی یلدا خوش آمدی</h1>
+<p>امیدوارم بلندترین شب سال برایت پر از شادی و خاطره‌های قشنگ باشد.</p>
+<h2>شب یلدات مبارک ❤️</h2>
+<button onclick="enterSite()">ورود به دنیای یلدا ✨</button>
+</div>
 </div>
 
-<div class="card">
-  <h2>💌 پاکت‌های جادویی</h2>
-  <p>روی هر پاکت بزن تا پیامش رو بخونی!</p>
+<header>
+<div style="font-size:45px">🌙 🍉 🍎</div>
+<h1>دنیای رؤیایی یلدا</h1>
+<p>یک شب جادویی، هزاران خاطره‌ی قشنگ</p>
+<div id="countdown">شمارش معکوس یلدا</div>
+<button onclick="musicToggle()" id="musicButton">🎵 پخش موسیقی</button>
+</header>
 
-  <div class="envelope" onclick="showMessage(0)">💌</div>
-  <div class="envelope" onclick="showMessage(1)">💌</div>
-  <div class="envelope" onclick="showMessage(2)">💌</div>
+<nav>
+<button onclick="showPage('home')">🏠 خانه</button>
+<button onclick="showPage('letters')">💌 نامه‌ها</button>
+<button onclick="showPage('quiz')">🧠 مسابقه</button>
+<button onclick="showPage('hafez')">📖 فال حافظ</button>
+<button onclick="showPage('challenge')">🎯 چالش‌ها</button>
+<button onclick="showPage('pantomime')">🎭 پانتومیم</button>
+<button onclick="showPage('wheelPage')">🎡 گردونه</button>
+<button onclick="showPage('surprise')">🎁 سورپرایز</button>
+<button onclick="showPage('wishes')">⭐ آرزوها</button>
+<button onclick="showPage('gifts')">🎀 کارت تبریک</button>
+<button onclick="showPage('album')">📸 آلبوم</button>
+</nav>
 
-  <p id="magicMessage">منتظر یک پیام قشنگ باش! ✨</p>
+<main>
+<section id="home" class="panel active">
+<h2>به جشن یلدایی ما خوش آمدی!</h2>
+<p>اینجا پر از بازی، سرگرمی، آرزو و سورپرایزه!</p>
+<div class="grid">
+<div class="tile" onclick="showPage('quiz')"><span class="emoji">🧠</span>مسابقه یلدایی</div>
+<div class="tile" onclick="showPage('hafez')"><span class="emoji">📖</span>فال حافظ</div>
+<div class="tile" onclick="showPage('pantomime')"><span class="emoji">🎭</span>پانتومیم</div>
+<div class="tile" onclick="showPage('gifts')"><span class="emoji">🎀</span>کارت تبریک</div>
+<div class="tile" onclick="showPage('wishes')"><span class="emoji">⭐</span>دیوار آرزوها</div>
+<div class="tile" onclick="showPage('wheelPage')"><span class="emoji">🎡</span>گردونه شانس</div>
 </div>
+</section>
 
-<div class="card">
-  <h2>✉️ نامه یلدایی بنویس</h2>
-
-  <input id="sender" placeholder="اسم فرستنده">
-  <input id="receiver" placeholder="اسم گیرنده">
-
-  <textarea id="message"
-  placeholder="نامه قشنگت رو اینجا بنویس..."></textarea>
-
-  <button onclick="saveLetter()">ثبت نامه 💗</button>
-
-  <p class="small">
-    نامه‌ها در همین مرورگر ذخیره می‌شن.
-  </p>
+<section id="letters" class="panel">
+<h2>💌 نامه‌های یلدایی</h2>
+<div class="grid">
+<div class="tile" onclick="letter(0)">💌 نامه اول</div>
+<div class="tile" onclick="letter(1)">💌 نامه دوم</div>
+<div class="tile" onclick="letter(2)">💌 نامه سوم</div>
 </div>
+<div id="letterResult" class="card">یکی از پاکت‌ها را انتخاب کن!</div>
+</section>
 
-<div class="card">
-  <h2>🍎 نامه‌های من</h2>
-  <button onclick="openLetters()">نمایش نامه‌ها</button>
-  <div id="letters"></div>
-</div>
+<section id="quiz" class="panel">
+<h2>🧠 مسابقه‌ی ۱۰ سؤالی یلدا</h2>
+<div id="quizArea"></div>
+</section>
 
-<div class="card">
-  <h2>🎵 موسیقی یلدایی</h2>
-  <button onclick="toggleMusic()" id="musicButton">
-    پخش موسیقی ✨
-  </button>
-  <p class="small">برای پخش موسیقی روی دکمه بزن.</p>
-</div>
+<section id="hafez" class="panel">
+<h2>📖 فال حافظ</h2>
+<p>نیت کن و دکمه را بزن...</p>
+<button onclick="hafez()">گرفتن فال ✨</button>
+<div id="hafezResult" class="card">🌹 منتظر نیت تو هستم.</div>
+</section>
 
-<footer>
-  ساخته شده با عشق و حال خوب 💗🍉
-</footer>
+<section id="challenge" class="panel">
+<h2>🎯 چالش یلدایی</h2>
+<div id="challengeResult" class="card">آماده‌ای؟</div>
+<button onclick="challenge()">چالش جدید</button>
+</section>
+
+<section id="pantomime" class="panel">
+<h2>🎭 پانتومیم</h2>
+<p>کلمه را ببین و بدون حرف زدن اجرا کن!</p>
+<div id="pantoWord" class="card">برای شروع دکمه را بزن.</div>
+<button onclick="pantomime()">کلمه‌ی جدید</button>
+</section>
+
+<section id="wheelPage" class="panel">
+<h2>🎡 گردونه‌ی شانس</h2>
+<div id="wheel">🎡</div>
+<button onclick="spin()">چرخاندن گردونه</button>
+<div id="wheelResult" class="card">ببین شانست چیه!</div>
+</section>
+
+<section id="surprise" class="panel">
+<h2>🎁 جعبه‌ی سورپرایز</h2>
+<div style="font-size:90px">🎁</div>
+<button onclick="surprise()">باز کردن جعبه</button>
+<div id="surpriseResult" class="card">یک سورپرایز منتظرته!</div>
+</section>
+
+<section id="wishes" class="panel">
+<h2>⭐ دیوار آرزوها</h2>
+<p>آرزوی قشنگت را بنویس.</p>
+<textarea id="wishInput" placeholder="آرزوی من..."></textarea>
+<br><button onclick="saveWish()">ثبت آرزو</button>
+<div id="wishList"></div>
+</section>
+
+<section id="gifts" class="panel">
+<h2>🎀 کارت تبریک یلدایی</h2>
+<input id="giftName" placeholder="اسم دوستت را بنویس">
+<button onclick="makeGift()">ساخت کارت تبریک</button>
+<div id="giftCard" class="card">🍉 شب یلدات مبارک ❤️</div>
+<button onclick="downloadGift()">دانلود کارت</button>
+</section>
+
+<section id="album" class="panel">
+<h2>📸 آلبوم خاطرات یلدا</h2>
+<p>عکست را انتخاب کن تا اینجا نمایش داده شود.</p>
+<input type="file" accept="image/*" onchange="previewPhoto(event)">
+<img id="photoPreview" alt="پیش‌نمایش عکس" style="display:none">
+</section>
+</main>
+
+<footer>ساخته شده با عشق برای بلندترین شب سال ❤️🍉</footer>
 
 <script>
-const messages = [
-  "امیدوارم شب‌هات پر از ستاره و دلت پر از شادی باشه! ✨",
-  "تو لایق قشنگ‌ترین اتفاق‌های دنیایی! ❤️",
-  "یلدات پر از خنده، انار و خاطره‌های شیرین! 🍉"
+function enterSite(){
+ document.getElementById('intro').style.display='none';
+ showPage('home');
+}
+function showPage(id){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+const letters=[
+'یلدا یعنی بهانه‌ای برای کنار هم بودن. امیدوارم دلت همیشه گرم و خندان باشد. ❤️',
+'آرزو می‌کنم شب‌هایت پر از ستاره و روزهایت پر از اتفاق‌های قشنگ باشد. ✨',
+'بلندترین شب سال هم می‌گذرد؛ پس همیشه به روشنایی فردا امیدوار باش. 🍉'
 ];
-
-function showMessage(index) {
-  document.getElementById("magicMessage").textContent =
-    messages[index];
+function letter(i){
+ document.getElementById('letterResult').textContent=letters[i];
 }
-
-const targetDate = new Date("2026-12-21T20:00:00+03:30");
-
-function updateCountdown() {
-  const now = new Date();
-  const diff = targetDate - now;
-  const el = document.getElementById("countdown");
-
-  if (diff <= 0) {
-    el.textContent = "یلدا مبارک! 🎉❤️";
-    return;
-  }
-
-  const days = Math.floor(diff / 86400000);
-  const hours = Math.floor(diff % 86400000 / 3600000);
-  const minutes = Math.floor(diff % 3600000 / 60000);
-  const seconds = Math.floor(diff % 60000 / 1000);
-
-  el.textContent =
-    days + " روز، " +
-    hours + " ساعت، " +
-    minutes + " دقیقه و " +
-    seconds + " ثانیه";
+const questions=[
+['شب یلدا در کدام فصل است؟',['بهار','تابستان','پاییز','زمستان'],3,'یلدا آخرین شب پاییز است.'],
+['میوه‌ی معروف شب یلدا کدام است؟',['هندوانه','موز','آناناس','نارگیل'],0,'هندوانه از خوراکی‌های معروف یلداست.'],
+['شب یلدا طولانی‌ترین شب کدام فصل است؟',['بهار','تابستان','پاییز','زمستان'],2,'یلدا آخرین شب پاییز است.'],
+['کدام کتاب برای فال یلدا استفاده می‌شود؟',['شاهنامه','دیوان حافظ','مثنوی','گلستان'],1,'بسیاری از خانواده‌ها در یلدا فال حافظ می‌گیرند.'],
+['انار چه رنگی دارد؟',['آبی','قرمز','بنفش روشن','سفید'],1,'انار معمولاً قرمز است.'],
+['یلدا در تقویم چه شبی است؟',['اول مهر','آخر آذر','اول فروردین','آخر خرداد'],1,'شب آخر آذر، شب یلداست.'],
+['کدام خوراکی دانه‌های قرمز دارد؟',['سیب','انار','هلو','گلابی'],1,'انار دانه‌های زیادی دارد.'],
+['بعد از پاییز کدام فصل می‌آید؟',['بهار','تابستان','زمستان','پاییز'],2,'بعد از پاییز زمستان شروع می‌شود.'],
+['کدام وسیله برای خواندن کتاب است؟',['چراغ','قاشق','لیوان','کفش'],0,'چراغ به روشنایی هنگام مطالعه کمک می‌کند.'],
+['یلدا نماد چیست؟',['شروع زمستان','شروع تابستان','شروع بهار','شروع پاییز'],0,'پس از شب یلدا زمستان آغاز می‌شود.']
+];
+let qi=0,score=0;
+function startQuiz(){
+ qi=0;score=0;showQuestion();
 }
-
-setInterval(updateCountdown, 1000);
+function showQuestion(){
+ let q=questions[qi];
+ let html='<h3>سؤال '+(qi+1)+' از ۱۰</h3><p>'+q[0]+'</p>';
+ q[1].forEach((a,i)=>{
+ html+='<button onclick="answer('+i+')">'+a+'</button>';
+ });
+ document.getElementById('quizArea').innerHTML=html;
+}
+function answer(n){
+ let q=questions[qi];
+ let correct=n===q[2];
+ if(correct)score++;
+ document.getElementById('quizArea').innerHTML=
+ '<div class="card">'+(correct?'آفرین! پاسخ درست بود 🌟':'پاسخ درست این بود: '+q[1][q[2]])+
+ '<p>'+q[3]+'</p><p>امتیاز: '+score+'</p><button onclick="nextQuestion()">ادامه</button></div>';
+}
+function nextQuestion(){
+ qi++;
+ if(qi<10)showQuestion();
+ else document.getElementById('quizArea').innerHTML=
+ '<h2>آزمون تمام شد! 🎉</h2><p>امتیاز تو: '+score+' از ۱۰</p><button onclick="startQuiz()">دوباره بازی کن</button>';
+}
+document.querySelector('[onclick="showPage(\'quiz\')"]').addEventListener('click',startQuiz);
+function hafez(){
+ const f=[
+ ['یوسف گمگشته بازآید به کنعان غم مخور','این فال یادآور امید و بازگشت روزهای روشن است.'],
+ ['دوش وقت سحر از غصه نجاتم دادند','این فال را نشانه‌ای از امید و آرامش در نظر بگیر.'],
+ ['رسید مژده که ایام غم نخواهد ماند','روزهای سخت هم می‌گذرند و امید همیشه هست.']
+ ];
+ let x=f[Math.floor(Math.random()*f.length)];
+ document.getElementById('hafezResult').innerHTML='<h3>'+x[0]+'</h3><p>'+x[1]+'</p>';
+}
+const challenges=[
+'به یک نفر یک جمله‌ی قشنگ بگو ❤️',
+'یک خاطره‌ی خنده‌دار تعریف کن 😂',
+'سه تا خوراکی یلدایی نام ببر 🍉',
+'یک نقاشی کوچک از انار بکش 🎨',
+'برای فردا یک آرزوی قشنگ بنویس ✨',
+'یک شعر کوتاه بخوان 📖'
+];
+function challenge(){
+ document.getElementById('challengeResult').textContent=challenges[Math.floor(Math.random()*challenges.length)];
+}
+const words=['هندوانه','انار','آدم‌برفی','گربه','آشپزی','رقصیدن','عکاسی','مدرسه','خوابیدن','پرتقال','پرواز','بستنی','باران','خرگوش'];
+function pantomime(){
+ document.getElementById('pantoWord').textContent=words[Math.floor(Math.random()*words.length)];
+}
+const prizes=['یک امتیاز طلایی ⭐','یک آرزوی قشنگ ✨','یک چالش بامزه 😂','یک پیام مهربانانه 💌','یک سورپرایز دیگر 🎁'];
+function spin(){
+ let w=document.getElementById('wheel');
+ w.style.transform='rotate('+(1080+Math.random()*720)+'deg)';
+ document.getElementById('wheelResult').textContent='نتیجه: '+prizes[Math.floor(Math.random()*prizes.length)];
+}
+const surprises=['امیدوارم همیشه بخندی ❤️','تو لایق بهترین اتفاق‌هایی! ✨','امروز یک دلیل برای خوشحالی پیدا کن 🍉','یک آرزوی قشنگ برای خودت داشته باش 🌙'];
+function surprise(){
+ document.getElementById('surpriseResult').textContent=surprises[Math.floor(Math.random()*surprises.length)];
+}
+function saveWish(){
+ let v=document.getElementById('wishInput').value.trim();
+ if(!v)return alert('اول آرزوت رو بنویس!');
+ let arr=JSON.parse(localStorage.getItem('yaldaWishes')||'[]');
+ arr.push(v);
+ localStorage.setItem('yaldaWishes',JSON.stringify(arr));
+ document.getElementById('wishInput').value='';
+ renderWishes();
+}
+function renderWishes(){
+ let arr=JSON.parse(localStorage.getItem('yaldaWishes')||'[]');
+ document.getElementById('wishList').innerHTML=arr.map(x=>'<div class="card">⭐ '+escapeText(x)+'</div>').join('');
+}
+function escapeText(s){
+ let d=document.createElement('div');
+ d.textContent=s;
+ return d.innerHTML;
+}
+function makeGift(){
+ let n=document.getElementById('giftName').value.trim()||'دوست عزیزم';
+ document.getElementById('giftCard').innerHTML='<div style="font-size:45px">🍉❤️🍎</div><h2>شب یلدات مبارک '+escapeText(n)+'!</h2><p>امیدوارم دلت همیشه شاد و روزگارت پر از اتفاق‌های قشنگ باشد.</p><div style="font-size:35px">✨🌙✨</div>';
+}
+function downloadGift(){
+ let content=document.getElementById('giftCard').innerText;
+ let blob=new Blob(['<html lang="fa" dir="rtl"><meta charset="UTF-8"><body style="font-family:Tahoma;text-align:center;background:#72142f;color:#fff0d6;padding:40px"><h1>'+escapeText(content)+'</h1></body></html>'],{type:'text/html;charset=utf-8'});
+ let a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='تبریک-یلدا.html';
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+function previewPhoto(e){
+ let f=e.target.files[0];
+ if(!f)return;
+ let img=document.getElementById('photoPreview');
+ img.src=URL.createObjectURL(f);
+ img.style.display='block';
+}
+let audioContext=null,oscillator=null,gain=null,musicOn=false;
+function musicToggle(){
+ if(!audioContext)audioContext=new(window.AudioContext||window.webkitAudioContext)();
+ if(audioContext.state==='suspended')audioContext.resume();
+ if(musicOn){
+  if(oscillator)oscillator.stop();
+  musicOn=false;
+  document.getElementById('musicButton').textContent='🎵 پخش موسیقی';
+  return;
+ }
+ oscillator=audioContext.createOscillator();
+ gain=audioContext.createGain();
+ oscillator.type='sine';
+ oscillator.frequency.value=261.63;
+ gain.gain.value=.04;
+ oscillator.connect(gain);
+ gain.connect(audioContext.destination);
+ oscillator.start();
+ musicOn=true;
+ document.getElementById('musicButton').textContent='⏸ توقف موسیقی';
+}
+function updateCountdown(){
+ let target=new Date('2026-12-21T20:00:00+03:30').getTime();
+ let now=Date.now();
+ let diff=target-now;
+ if(diff<=0){
+  document.getElementById('countdown').textContent='یلدا مبارک! 🍉❤️';
+  return;
+ }
+ let d=Math.floor(diff/86400000);
+ let h=Math.floor(diff%86400000/3600000);
+ let m=Math.floor(diff%3600000/60000);
+ let s=Math.floor(diff%60000/1000);
+ document.getElementById('countdown').textContent='تا شب یلدا: '+d+' روز و '+h+' ساعت و '+m+' دقیقه و '+s+' ثانیه';
+}
+setInterval(updateCountdown,1000);
 updateCountdown();
-
-function saveLetter() {
-  const sender = document.getElementById("sender").value.trim();
-  const receiver = document.getElementById("receiver").value.trim();
-  const message = document.getElementById("message").value.trim();
-
-  if (!receiver || !message) {
-    alert("اسم گیرنده و متن نامه رو بنویس!");
-    return;
-  }
-
-  try {
-    const list = JSON.parse(
-      localStorage.getItem("yaldaLetters") || "[]"
-    );
-
-    list.push({sender, receiver, message});
-
-    localStorage.setItem(
-      "yaldaLetters",
-      JSON.stringify(list)
-    );
-
-    document.getElementById("sender").value = "";
-    document.getElementById("receiver").value = "";
-    document.getElementById("message").value = "";
-
-    alert("نامه‌ات ثبت شد! 💌");
-  } catch (error) {
-    alert("ذخیره نامه انجام نشد. دوباره امتحان کن.");
-  }
-}
-
-function openLetters() {
-  const area = document.getElementById("letters");
-  area.replaceChildren();
-
-  const list = JSON.parse(
-    localStorage.getItem("yaldaLetters") || "[]"
-  );
-
-  if (!list.length) {
-    area.textContent = "هنوز نامه‌ای ثبت نشده!";
-    return;
-  }
-
-  list.forEach(item => {
-    const box = document.createElement("div");
-    box.className = "letter";
-
-    const title = document.createElement("b");
-    title.textContent = "برای: " + item.receiver;
-
-    const from = document.createElement("p");
-    from.textContent = "از طرف: " + (item.sender || "ناشناس");
-
-    const content = document.createElement("p");
-    content.textContent = item.message;
-
-    box.append(title, from, content);
-    area.appendChild(box);
-  });
-}
-
-/* برف متحرک */
-for (let i = 0; i < 25; i++) {
-  const snow = document.createElement("div");
-  snow.className = "snow";
-  snow.textContent = "❄";
-  snow.style.left = Math.random() * 100 + "vw";
-  snow.style.animationDuration = (5 + Math.random() * 8) + "s";
-  snow.style.animationDelay = Math.random() * 8 + "s";
-  snow.style.fontSize = (10 + Math.random() * 15) + "px";
-  document.body.appendChild(snow);
-}
-
-/* ستاره‌های چشمک‌زن */
-for (let i = 0; i < 15; i++) {
-  const star = document.createElement("div");
-  star.className = "star";
-  star.textContent = "✦";
-  star.style.left = Math.random() * 100 + "vw";
-  star.style.top = Math.random() * 100 + "vh";
-  star.style.animationDelay = Math.random() * 2 + "s";
-  document.body.appendChild(star);
-}
-
-/* موسیقی ملایم ساخته‌شده با صداهای مرورگر */
-let audioContext = null;
-let musicTimer = null;
-let musicPlaying = false;
-let noteIndex = 0;
-
-const notes = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 392, 523.25];
-
-function playNote() {
-  if (!audioContext || !musicPlaying) return;
-
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-
-  oscillator.type = "sine";
-  oscillator.frequency.value = notes[noteIndex % notes.length];
-
-  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.08, audioContext.currentTime + 0.05);
-  gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.65);
-
-  oscillator.connect(gain);
-  gain.connect(audioContext.destination);
-
-  oscillator.start();
-  oscillator.stop(audioContext.currentTime + 0.7);
-
-  noteIndex++;
-}
-
-async function toggleMusic() {
-  const button = document.getElementById("musicButton");
-
-  if (musicPlaying) {
-    musicPlaying = false;
-    clearInterval(musicTimer);
-    button.textContent = "پخش موسیقی ✨";
-    return;
-  }
-
-  try {
-    if (!audioContext) {
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    }
-
-    await audioContext.resume();
-    musicPlaying = true;
-    playNote();
-    musicTimer = setInterval(playNote, 750);
-    button.textContent = "توقف موسیقی 🔇";
-  } catch (error) {
-    alert("پخش موسیقی در این مرورگر ممکن نشد.");
-  }
-}
+renderWishes();
 </script>
 
 </body>
